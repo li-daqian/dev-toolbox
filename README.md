@@ -68,17 +68,9 @@ curl -fsSL "https://raw.githubusercontent.com/li-daqian/dev-toolbox/main/ubuntu/
 curl -fsSL "https://raw.githubusercontent.com/li-daqian/dev-toolbox/main/ubuntu/install-albert.sh?$(date +%s)" | bash
 ```
 
-## Personal Agent Setup
+## Agent Skills
 
-安装器支持 Codex 和 Claude Code，仅管理全局工作约定：
-
-```bash
-./scripts/install-agent-setup.sh setup
-./scripts/install-agent-setup.sh instructions --agent codex
-./scripts/install-agent-setup.sh setup --dry-run
-```
-
-Matt Pocock skills 和 last30days 均通过 Codex plugin marketplace 安装，仓库不再维护 skill checkout、链接、删除或定时更新脚本：
+Matt Pocock skills 和 last30days 通过 Codex plugin marketplace 安装：
 
 ```bash
 codex plugin marketplace add mattpocock/skills
@@ -89,14 +81,6 @@ codex plugin add last30days@last30days-skill
 ```
 
 last30days 用于近期多平台检索与研究。Python 3.12+、Node.js 和 `yt-dlp` 等运行依赖需按上游说明单独准备，并确保在 Agent 的 PATH 中；安装插件不等于安装这些依赖。更多数据源通过上游 setup 配置。
-
-`install-global-agent-charter.sh` 继续提供全局指令的预览和安装入口。平台、scope 与更新行为见 [`docs/agent-setup.md`](./docs/agent-setup.md)。
-
-运行隔离测试：
-
-```bash
-./scripts/test-install-agent-setup.sh
-```
 
 ## CPU Thermal Watch (Special Ubuntu Workaround)
 

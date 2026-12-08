@@ -267,11 +267,6 @@ cleanup_journal() {
   run_sudo journalctl --vacuum-time=7d
 }
 
-install_agent_setup() {
-  run_repo_script "scripts/install-agent-setup.sh" bash setup \
-    --agent both
-}
-
 main() {
   if ! command_exists apt-get; then
     echo "This script requires apt-get."
@@ -291,7 +286,6 @@ main() {
   install_rust
   install_docker
   run_repo_script "ubuntu/bootstrap-desktop.sh" bash
-  install_agent_setup
   cleanup_journal
 }
 

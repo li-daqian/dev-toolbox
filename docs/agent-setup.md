@@ -1,48 +1,6 @@
-# Personal Agent Setup
+# Agent Skills
 
-`scripts/install-agent-setup.sh` manages the global instruction template for
-Codex and Claude Code. Skill installation and updates use upstream marketplaces.
-
-## Global instructions
-
-```bash
-# Both commands install instructions only; default Agent target is both
-./scripts/install-agent-setup.sh setup
-./scripts/install-agent-setup.sh instructions --agent codex
-./scripts/install-agent-setup.sh setup --dry-run
-./scripts/install-agent-setup.sh instructions --stdout
-```
-
-Destinations:
-
-- Codex: `${CODEX_HOME:-~/.codex}/AGENTS.md`
-- Claude Code: `${CLAUDE_CONFIG_DIR:-~/.claude}/CLAUDE.md`
-
-Use `--codex-path` or `--claude-path` to override a destination. Instructions
-always install at user scope. The old profile, skill scope/source, offline,
-and auto-update options have been removed.
-
-The installer supports Bash on Linux, macOS, WSL, and Windows Git Bash.
-Native PowerShell is not supported.
-
-Instruction writes are content-aware. Equal content is left untouched; changed
-regular files are backed up. Symlinks and non-regular instruction targets are
-rejected. Codex users are warned if `AGENTS.override.md` masks `AGENTS.md`.
-Both Agent destinations are preflighted before installation begins; unexpected
-failures after writes begin do not have automatic rollback.
-
-`install-global-agent-charter.sh` remains a wrapper with preview by default and
-`--apply` to install instructions.
-
-Install the repository's explicit project-learning skill separately:
-
-```bash
-./scripts/install-project-architecture-learning.sh
-```
-
-## Skills via Codex marketplaces
-
-Install skills separately from global instructions:
+Install skills through upstream Codex marketplaces:
 
 ```bash
 codex plugin marketplace add mattpocock/skills
